@@ -1,0 +1,32 @@
+{
+  "id": "mcp",
+  "name": "MCP",
+  "description": "Lets assistants such as Claude see what is playing, control the player, and find videos in your library.",
+  "repo": "quiet-visage/mpvx-plugin-mcp",
+  "official": true,
+  "versions": [
+    {
+      "version": "0.1.0",
+      "protocol": 1,
+      "min_mpvx": "0.1.0",
+      "permissions": [
+        "player.observe",
+        "player.control",
+        "library.read"
+      ],
+      "assets": {
+        "linux-x86_64": {
+          "url": "https://github.com/quiet-visage/mpvx-plugin-mcp/releases/download/v0.1.0/mcp-0.1.0-linux-x86_64.tar.gz",
+          "size": 3318581,
+          "sha256": "4214834144cc39746f1066dd7f03fbaee58c9cf4e0ff7b1eb368cf3d46ebb899"
+        },
+        "linux-aarch64": {
+          "url": "https://github.com/quiet-visage/mpvx-plugin-mcp/releases/download/v0.1.0/mcp-0.1.0-linux-aarch64.tar.gz",
+          "size": 2975465,
+          "sha256": "c856bae15d0e7defcbef869df56ccdb7376ec3f9e6b333d48a4155f5a9f1410a"
+        }
+      }
+    }
+  ],
+  "revoked": []
+}

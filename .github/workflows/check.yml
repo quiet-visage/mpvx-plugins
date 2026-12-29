@@ -1,0 +1,41 @@
+# Checks the entries, and the packages of versions that aren't published yet. It never signs: whoever takes over
+# this repository must not be able to publish a list that mpvx accepts.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: quiet-visage/mpvx
+          ref: 51215fe3ab266846fff5b903bcd66ddc4b92d747
+          path: mpvx
+          sparse-checkout: scripts/plugin-index
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tool=mpvx/scripts/plugin-index/plugin-index.py
+          serial=1
+          previous=()
+          if gh release view --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release download --repo "$GITHUB_REPOSITORY" --pattern index.json --dir published
+              serial=$(($(jq .serial published/index.json) + 1))
+              previous=(--previous published/index.json)
+          fi
+          python3 "$tool" build plugins --serial "$serial" -o index.json
+          python3 "$tool" check index.json "${previous[@]}" --download
